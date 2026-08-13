@@ -3,26 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DPSP | Expedição de Alta Performance - Cinema Keynote</title>
-    
+    <title>DPSP | Expedição de Alta Performance - Apresentação Completa</title>
     <!-- Fontes Premium & FontAwesome para Ícones -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;700;900&family=Plus+Jakarta+Sans:wght@200;300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+    
     <style>
-        /* ==========================================================================
-           1. SISTEMA DE DESIGN CINEMÁTICO (DEEP SPACE STYLE)
-           ========================================================================== */
         :root {
             --bg-deep: #02040a;
             --accent: #00f2ff;
             --accent-glow: rgba(0, 242, 255, 0.4);
             --text-title: #f8fafc;
             --text-body: #94a3b8;
-            --glass-card: rgba(10, 18, 36, 0.4);
-            --glass-border: rgba(255, 255, 255, 0.05);
+            --glass-card: rgba(10, 18, 36, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.08);
             --font-display: 'Outfit', sans-serif;
             --font-body: 'Plus Jakarta Sans', sans-serif;
         }
@@ -44,10 +40,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            perspective: 2000px; /* Para transições 3D imersivas */
+            perspective: 2000px;
         }
 
-        /* Grelha Holográfica e Partículas de Fundo */
         #particle-canvas {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -77,17 +72,14 @@
             transition: top 0.2s cubic-bezier(0.1, 0.8, 0.2, 1);
         }
 
-        /* ==========================================================================
-           2. VIEWPORT ADAPTATIVO EM ESPAÇO 3D
-           ========================================================================== */
         .viewport-wrapper {
             width: 1280px;
             height: 720px;
             position: relative;
             overflow: hidden;
-            background: radial-gradient(circle at 50% 50%, rgba(10, 20, 42, 0.4) 0%, rgba(2, 4, 10, 0.98) 100%);
+            background: radial-gradient(circle at 50% 50%, rgba(10, 20, 42, 0.5) 0%, rgba(2, 4, 10, 0.98) 100%);
             border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
             box-shadow: 0 30px 100px rgba(0, 0, 0, 0.95);
             z-index: 10;
             transform-style: preserve-3d;
@@ -100,7 +92,6 @@
             transform-style: preserve-3d;
         }
 
-        /* Transição Apple Keynote: Zoom Out, Rotação em Yaw e Fade */
         .slide {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -111,7 +102,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 70px 100px;
+            padding: 50px 70px;
             z-index: 1;
         }
 
@@ -122,12 +113,9 @@
             z-index: 2;
         }
 
-        /* ==========================================================================
-           3. TIPOGRAFIA & COMPOSIÇÃO DE LAYOUTS
-           ========================================================================== */
         h1 {
             font-family: var(--font-display);
-            font-size: 78px;
+            font-size: 60px;
             font-weight: 900;
             line-height: 1.05;
             letter-spacing: -1px;
@@ -135,24 +123,24 @@
             background: linear-gradient(180deg, #ffffff 30%, #00f2ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         h2.slide-header {
             font-family: var(--font-display);
-            font-size: 38px;
+            font-size: 30px;
             font-weight: 700;
             color: var(--text-title);
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             border-left: 6px solid var(--accent);
-            padding-left: 20px;
+            padding-left: 18px;
             line-height: 1.2;
             text-transform: uppercase;
         }
 
         p.text-p {
-            font-size: 19px;
-            line-height: 1.7;
+            font-size: 16px;
+            line-height: 1.6;
             color: var(--text-body);
             font-weight: 300;
         }
@@ -165,58 +153,52 @@
 
         .tag-hud {
             font-family: var(--font-display);
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             color: var(--accent);
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             display: inline-block;
         }
 
-        /* Glassmorphism Cards */
         .glass-panel {
             background: var(--glass-card);
             border: 1px solid var(--glass-border);
-            border-radius: 24px;
+            border-radius: 20px;
             backdrop-filter: blur(30px);
-            padding: 35px;
+            padding: 22px 26px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: hidden;
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
+        
         .glass-panel:hover {
             border-color: var(--accent);
-            transform: translateY(-4px) scale(1.01);
+            transform: translateY(-3px) scale(1.01);
             box-shadow: 0 25px 60px rgba(0, 242, 255, 0.05);
         }
 
         .columns-2 {
             display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 50px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 35px;
             align-items: center;
         }
 
         .columns-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+            gap: 20px;
             width: 100%;
         }
 
-        /* ==========================================================================
-           4. COMPONENTES DE DATA-VIZ & INTERATIVIDADE
-           ========================================================================== */
-        
-        /* Comparações Dinâmicas (Efeito Pulsante) */
         .compare-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin: 20px 0;
+            margin: 12px 0;
         }
 
         .compare-year {
@@ -225,15 +207,15 @@
         }
 
         .compare-year .year-lbl {
-            font-size: 12px;
-            color: var(--text-dim);
+            font-size: 11px;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .compare-year .year-val {
-            font-size: 36px;
+            font-size: 24px;
             font-weight: 700;
             font-family: var(--font-display);
             color: var(--text-title);
@@ -242,8 +224,8 @@
         .compare-line {
             flex-grow: 1;
             height: 1px;
-            background: linear-gradient(90deg, var(--text-dim), var(--accent));
-            margin: 0 20px;
+            background: linear-gradient(90deg, #64748b, var(--accent));
+            margin: 0 12px;
             position: relative;
             opacity: 0.6;
         }
@@ -264,28 +246,27 @@
             gap: 6px;
             background: rgba(0, 242, 255, 0.12);
             color: var(--accent);
-            padding: 6px 16px;
+            padding: 4px 12px;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             border: 1px solid rgba(0, 242, 255, 0.2);
-            margin-top: 10px;
+            margin-top: 4px;
             box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
         }
 
-        /* Gauges Circulares SVG de Alta Fidelidade */
         .gauge-flex-board {
             display: flex;
             justify-content: space-between;
-            gap: 24px;
-            margin-top: 25px;
+            gap: 20px;
+            margin-top: 15px;
         }
 
         .gauge-card {
             background: var(--glass-card);
             border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 25px;
+            border-radius: 20px;
+            padding: 18px 15px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -295,9 +276,9 @@
 
         .gauge-svg-box {
             position: relative;
-            width: 140px;
-            height: 140px;
-            margin-bottom: 15px;
+            width: 110px;
+            height: 110px;
+            margin-bottom: 8px;
         }
 
         .gauge-svg-box svg {
@@ -308,18 +289,19 @@
 
         .gauge-bg-circle {
             fill: none;
-            stroke: rgba(255, 255, 255, 0.02);
-            stroke-width: 9;
+            stroke: rgba(255, 255, 255, 0.04);
+            stroke-width: 8;
         }
 
         .gauge-fill-circle {
             fill: none;
-            stroke: url(#radial-neon);
-            stroke-width: 9;
+            stroke: var(--accent);
+            stroke-width: 8;
             stroke-linecap: round;
-            stroke-dasharray: 440;
-            stroke-dashoffset: 440;
+            stroke-dasharray: 301.59;
+            stroke-dashoffset: 301.59;
             transition: stroke-dashoffset 2.5s cubic-bezier(0.1, 1, 0.3, 1);
+            filter: drop-shadow(0 0 6px var(--accent));
         }
 
         .gauge-inner-txt {
@@ -333,108 +315,34 @@
         }
 
         .gauge-inner-txt .percentage {
-            font-size: 24px;
+            font-size: 18px;
             font-weight: 900;
             font-family: var(--font-display);
             color: #fff;
+            white-space: nowrap;
         }
 
         .gauge-inner-txt .prev-val {
-            font-size: 11px;
-            color: var(--text-dim);
+            font-size: 10px;
+            color: #64748b;
             margin-top: 2px;
+            white-space: nowrap;
         }
 
-        /* Fluxo Logístico */
-        .flow-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            position: relative;
-            margin: 40px 0;
-        }
-
-        .flow-node-box {
-            background: var(--glass-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 22px;
-            width: 150px;
+        .chocolate-cue {
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-top: 12px;
             text-align: center;
-            z-index: 2;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .flow-node-box.active {
-            border-color: var(--accent);
-            box-shadow: 0 0 40px var(--accent-glow);
-            background: rgba(0, 242, 255, 0.05);
-            transform: scale(1.08);
-        }
-
-        .flow-node-box i {
-            font-size: 28px;
-            color: var(--text-dim);
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .flow-node-box.active i {
-            color: var(--accent);
-            text-shadow: 0 0 15px var(--accent);
-        }
-
-        .flow-line-connector {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.03), var(--accent), rgba(255,255,255,0.03));
-            z-index: 1;
-            transform: translateY(-50%);
-        }
-
-        /* Balança de Pratos SVG */
-        .scale-svg {
-            width: 180px;
-            height: 180px;
-            stroke: var(--accent);
-            stroke-width: 2.5;
-            fill: none;
-            filter: drop-shadow(0 0 10px var(--accent-glow));
-        }
-
-        /* Domino Chain Physics (Slide 15) */
-        .domino-chain {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            margin-top: 40px;
-        }
-        .domino-card {
-            background: var(--glass-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 20px;
-            width: 18%;
-            text-align: center;
-            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .domino-card i {
-            font-size: 28px;
-            color: var(--accent);
-            margin-bottom: 12px;
-            transition: transform 0.5s ease;
-        }
-        .slide.active .domino-card {
-            transform: rotate(-10deg) translateY(-8px);
-            border-color: rgba(0, 242, 255, 0.3);
-            box-shadow: 0 15px 30px rgba(0, 242, 255, 0.05);
+            gap: 4px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
         }
 
-        /* INTERFACE DO NAVEGADOR (PROGRESS HUD) */
         .hud-top-progress {
             position: fixed;
             top: 0; left: 0; height: 3px;
@@ -447,13 +355,13 @@
 
         .hud-indicators {
             position: fixed;
-            bottom: 30px; left: 50%;
+            bottom: 25px; left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 7px;
+            gap: 6px;
             z-index: 1000;
             background: rgba(0, 0, 0, 0.4);
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 50px;
             border: 1px solid rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(15px);
@@ -469,529 +377,204 @@
         .indicator-dot.active {
             background: var(--accent);
             box-shadow: 0 0 12px var(--accent);
-            width: 22px;
+            width: 20px;
             border-radius: 4px;
         }
 
         .indicator-label-count {
             position: fixed;
-            bottom: 30px; right: 50px;
+            bottom: 25px; right: 40px;
             font-family: var(--font-display);
-            font-size: 14px;
-            color: var(--text-dim);
+            font-size: 13px;
+            color: #64748b;
             letter-spacing: 2px;
             z-index: 1000;
         }
 
-        /* ANIMAÇÕES GERAIS DE REVEAL */
-        .reveal-item { opacity: 0; transform: translateY(25px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-item { opacity: 0; transform: translateY(20px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
         .slide.active .reveal-item { opacity: 1; transform: translateY(0); }
-        .delay-1 { transition-delay: 0.15s; }
-        .delay-2 { transition-delay: 0.3s; }
-        .delay-3 { transition-delay: 0.45s; }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
 
-        /* ==========================================================================
-           5. CANVAS PARA A ÁRVORE PROCEDURAL INTERATIVA
-           ========================================================================== */
         .canvas-tree-container {
             width: 100%;
-            height: 380px;
+            height: 400px;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-
         #treeCanvas {
             background: transparent;
             display: block;
             width: 100%;
             height: 100%;
+            filter: drop-shadow(0px 10px 20px rgba(0,242,255,0.25));
         }
-
-        /* Painel com o significado dos frutos ao pairar */
         .fruit-tooltip {
             position: absolute;
-            bottom: 10px;
-            background: rgba(2, 5, 14, 0.9);
+            bottom: 5px;
+            background: rgba(2, 5, 14, 0.92);
             border: 1px solid var(--accent);
             border-radius: 8px;
-            padding: 8px 16px;
+            padding: 6px 12px;
             color: #fff;
             font-size: 12px;
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.3s ease;
             box-shadow: 0 0 15px var(--accent-glow);
+            z-index: 20;
         }
     </style>
 </head>
 <body>
 
-    <!-- Fundo Ativo de Partículas -->
     <canvas id="particle-canvas"></canvas>
-
     <div class="film-grain"></div>
     <div class="lens-flare" id="lensFlare"></div>
 
-    <!-- HUD de Controlo Superior -->
     <div class="hud-top-progress" id="hudProgress"></div>
     <div class="hud-indicators" id="hudDots"></div>
-    <div class="indicator-label-count" id="hudCounter">01 / 20</div>
+    <div class="indicator-label-count" id="hudCounter">01 / 06</div>
 
     <div class="viewport-wrapper" id="viewHost">
         <div class="slides-container" id="slidesWrapper">
 
-            <!-- SLIDE 1: CAPA -->
             <div class="slide active" id="slide1">
                 <span class="tag-hud reveal-item">Apresentação Estratégica</span>
                 <h1 class="reveal-item delay-1">EXPEDIÇÃO DE<br><span class="highlight">ALTA PERFORMANCE</span></h1>
-                <p class="text-p reveal-item delay-2" style="max-width: 650px; font-size: 20px; margin-bottom: 20px;">
-                    Reunião de Resultados | 1º Semestre 2026
+                <p class="text-p reveal-item delay-2" style="max-width: 650px; font-size: 18px; margin-bottom: 15px;">
+                    Reunião de Resultados & Indicadores | 1º Semestre 2026
                 </p>
-                <p class="text-p reveal-item delay-3" style="color: var(--accent); letter-spacing: 3px; font-size: 13px; text-transform: uppercase;">
+                <p class="text-p reveal-item delay-3" style="color: var(--accent); letter-spacing: 3px; font-size: 12px; text-transform: uppercase;">
                     Compromisso • Responsabilidade • Desenvolvimento • Resultados
                 </p>
             </div>
 
-            <!-- SLIDE 2: ABERTURA -->
             <div class="slide" id="slide2">
-                <span class="tag-hud reveal-item">Alinhamento Inicial</span>
-                <h2 class="slide-header reveal-item delay-1">A Nossa Perspetiva</h2>
-                <div class="glass-panel reveal-item delay-2" style="border-left: 5px solid var(--accent);">
-                    <p class="text-p" style="font-size: 22px; color: #fff; line-height: 1.8; margin-bottom: 15px;">
-                        "Hoje não estamos aqui para cobrar. Estamos aqui para <span class="highlight">refletir</span>."
-                    </p>
-                    <p class="text-p" style="font-size: 16px;">
-                        Para reconhecer tudo o que conquistámos. Perceber onde estamos. E, acima de tudo... decidir onde queremos chegar. Porque resultados extraordinários não acontecem por acaso. Eles são construídos todos os dias.
-                    </p>
-                </div>
-            </div>
-
-            <!-- SLIDE 3: REFLEXÃO -->
-            <div class="slide" id="slide3">
-                <span class="tag-hud reveal-item">Foco e Visão</span>
-                <h2 class="slide-header reveal-item delay-1">Construção de Futuro</h2>
-                <div class="columns-2">
-                    <div class="reveal-item delay-2">
-                        <p class="text-p" style="font-size: 22px; color: #fff; margin-bottom: 15px; line-height: 1.4;">
-                            Quem deseja ser daqui a dois anos? Que profissional se quer tornar?
-                        </p>
-                        <p class="text-p" style="font-size: 16px;">
-                            Acredita que está a construir esse futuro hoje? Todos temos sonhos, mas só se tornam realidade quando acompanhados de atitude, disciplina e constância.
-                        </p>
-                    </div>
-                    <div class="glass-panel reveal-item delay-3" style="text-align: center;">
-                        <i class="fa-solid fa-hourglass-half" style="font-size: 50px; color: var(--accent); margin-bottom: 10px; display: block;"></i>
-                        <p class="text-p" style="font-size: 16px;">O amanhã começa agora.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 4: PROPÓSITO -->
-            <div class="slide" id="slide4">
-                <span class="tag-hud reveal-item">Significado</span>
-                <h2 class="slide-header reveal-item delay-1">A Nossa Missão Real</h2>
-                <div class="glass-panel reveal-item delay-2">
-                    <p class="text-p" style="font-size: 20px; color: #fff; line-height: 1.6; margin-bottom: 15px;">
-                        Cada pessoa desta equipa faz parte de algo muito maior.
-                    </p>
-                    <p class="text-p" style="margin-bottom: 15px; font-size: 15px;">
-                        Quando uma encomenda sai corretamente da Expedição, não estamos apenas a movimentar caixas. Estamos a garantir que um cliente encontra o medicamento de que necessita. Que uma família é atendida. Que uma loja cumpre o seu papel social.
-                    </p>
-                    <p class="text-p highlight" style="font-size: 15px; letter-spacing: 2px;">
-                        EXCELÊNCIA NÃO É APENAS UMA META. É UMA RESPONSABILIDADE.
-                    </p>
-                </div>
-            </div>
-
-            <!-- SLIDE 5: O PAPEL DA EXPEDIÇÃO -->
-            <div class="slide" id="slide5">
-                <span class="tag-hud reveal-item">Conectividade</span>
-                <h2 class="slide-header reveal-item delay-1">O Último Elo</h2>
-                <p class="text-p reveal-item delay-2" style="margin-bottom: 15px; font-size: 16px;">
-                    Somos o último elo antes do cliente. Se errarmos, todo o trabalho realizado anteriormente perde valor. Quando acertamos, entregamos confiança.
-                </p>
-                <div class="flow-wrapper reveal-item delay-3">
-                    <div class="flow-line-connector"></div>
-                    <div class="flow-node-box">
-                        <i class="fa-solid fa-industry"></i>
-                        <h4 style="font-size: 11px; color: var(--text-dim);">Fornecedor</h4>
-                    </div>
-                    <div class="flow-node-box">
-                        <i class="fa-solid fa-file-import"></i>
-                        <h4 style="font-size: 11px; color: var(--text-dim);">Receção</h4>
-                    </div>
-                    <div class="flow-node-box">
-                        <i class="fa-solid fa-cubes"></i>
-                        <h4 style="font-size: 11px; color: var(--text-dim);">Stock</h4>
-                    </div>
-                    <div class="flow-node-box">
-                        <i class="fa-solid fa-tags"></i>
-                        <h4 style="font-size: 11px; color: var(--text-dim);">Separação</h4>
-                    </div>
-                    <div class="flow-node-box active">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <h4 style="font-size: 11px;">EXPEDIÇÃO</h4>
-                    </div>
-                    <div class="flow-node-box" style="border-color: rgba(0, 242, 255, 0.2);">
-                        <i class="fa-solid fa-store" style="color: var(--accent);"></i>
-                        <h4 style="font-size: 11px; color: #fff;">Cliente</h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 6: RESULTADOS SÃO CONSEQUÊNCIA -->
-            <div class="slide" id="slide6">
-                <span class="tag-hud reveal-item">Lógica Operacional</span>
-                <h2 class="slide-header reveal-item delay-1">Indicadores e Comportamento</h2>
-                <div class="columns-2">
-                    <div class="glass-panel reveal-item delay-2">
-                        <p class="text-p" style="font-size: 20px; color: #fff; margin-bottom: 12px;">
-                            Nenhum indicador melhora sozinho.
-                        </p>
-                        <p class="text-p" style="font-size: 15px;">
-                            Por trás de cada número existe uma história de esforço coletivo. Existem escolhas, atitudes conscientes e comportamentos que de facto constroem uma operação de excelência.
-                        </p>
-                    </div>
-                    <div class="reveal-item delay-3" style="text-align: center;">
-                        <i class="fa-solid fa-chart-line" style="font-size: 100px; color: var(--accent); opacity: 0.15;"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 7: NOSSA EVOLUÇÃO -->
-            <div class="slide" id="slide7">
                 <span class="tag-hud reveal-item">Dados Gerais</span>
                 <h2 class="slide-header reveal-item delay-1">Evolução Operacional (1º Sem. 25 vs 1º Sem. 26)</h2>
                 <div class="gauge-flex-board reveal-item delay-2">
                     <div class="gauge-card">
                         <div class="gauge-svg-box">
-                            <svg>
-                                <circle class="gauge-bg-circle" cx="65" cy="65" r="58" />
-                                <circle class="gauge-fill-circle" cx="65" cy="65" r="58" data-pct="99.36" />
-                            </svg>
-                            <div class="gauge-inner-txt">
-                                <span class="percentage">99.36%</span>
-                                <span class="prev-val">25: 95.41%</span>
-                            </div>
+                            <svg><circle class="gauge-bg-circle" cx="55" cy="55" r="48" /><circle class="gauge-fill-circle" cx="55" cy="55" r="48" data-pct="99.36" /></svg>
+                            <div class="gauge-inner-txt"><span class="percentage">99.36%</span><span class="prev-val">25: 95.41%</span></div>
                         </div>
-                        <h4 style="font-size: 14px; margin-bottom: 5px;">OTIF</h4>
+                        <h4 style="font-size: 13px; margin-bottom: 2px; color:#fff;">OTIF</h4>
                         <span class="delta-badge">+3.95 pp</span>
                     </div>
                     <div class="gauge-card">
                         <div class="gauge-svg-box">
-                            <svg>
-                                <circle class="gauge-bg-circle" cx="65" cy="65" r="58" />
-                                <circle class="gauge-fill-circle" cx="65" cy="65" r="58" data-pct="99.59" />
-                            </svg>
-                            <div class="gauge-inner-txt">
-                                <span class="percentage">99.59%</span>
-                                <span class="prev-val">25: 96.70%</span>
-                            </div>
+                            <svg><circle class="gauge-bg-circle" cx="55" cy="55" r="48" /><circle class="gauge-fill-circle" cx="55" cy="55" r="48" data-pct="99.59" /></svg>
+                            <div class="gauge-inner-txt"><span class="percentage">99.59%</span><span class="prev-val">25: 96.70%</span></div>
                         </div>
-                        <h4 style="font-size: 14px; margin-bottom: 5px;">Nível de Serviço</h4>
+                        <h4 style="font-size: 13px; margin-bottom: 2px; color:#fff;">Nível de Serviço</h4>
                         <span class="delta-badge">+2.89 pp</span>
                     </div>
                     <div class="gauge-card">
                         <div class="gauge-svg-box">
-                            <svg>
-                                <circle class="gauge-bg-circle" cx="65" cy="65" r="58" />
-                                <circle class="gauge-fill-circle" cx="65" cy="65" r="58" data-pct="99.77" />
-                            </svg>
-                            <div class="gauge-inner-txt">
-                                <span class="percentage">99.77%</span>
-                                <span class="prev-val">25: 98.67%</span>
-                            </div>
+                            <svg><circle class="gauge-bg-circle" cx="55" cy="55" r="48" /><circle class="gauge-fill-circle" cx="55" cy="55" r="48" data-pct="99.77" /></svg>
+                            <div class="gauge-inner-txt"><span class="percentage">99.77%</span><span class="prev-val">25: 98.67%</span></div>
                         </div>
-                        <h4 style="font-size: 14px; margin-bottom: 5px;">Corte</h4>
+                        <h4 style="font-size: 13px; margin-bottom: 2px; color:#fff;">Corte</h4>
                         <span class="delta-badge">+1.10 pp</span>
                     </div>
                 </div>
-                <p class="text-p reveal-item delay-3" style="text-align: center; font-size: 14px; margin-top: 15px; color: var(--accent);">
-                    Esses resultados mostram que nossa operação ficou mais eficiente, mais confiável e mais preparada para atender nossas lojas.
+                <p class="text-p reveal-item delay-3" style="text-align: center; font-size: 13px; margin-top: 15px; color: var(--accent);">
+                    Operação significativamente mais eficiente, confiável e preparada para atender as nossas lojas.
                 </p>
             </div>
 
-            <!-- SLIDE 8: REDUZIMOS ERROS -->
-            <div class="slide" id="slide8">
+            <div class="slide" id="slide3">
                 <span class="tag-hud reveal-item">Eficiência</span>
                 <h2 class="slide-header reveal-item delay-1">Redução de Falhas Operacionais</h2>
                 <div class="columns-3 reveal-item delay-2">
                     <div class="glass-panel">
-                        <p style="font-size: 12px; color: var(--text-dim); text-transform: uppercase;">Faltas de Volume</p>
+                        <p style="font-size: 11px; color: #64748b; text-transform: uppercase;">Faltas de Volume</p>
                         <div class="compare-box">
-                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: var(--text-dim);">1424</span></div>
+                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: #64748b; font-size: 20px;">1424</span></div>
                             <div class="compare-line"></div>
-                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="754">0</span></div>
+                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="754" style="font-size: 20px;">0</span></div>
                         </div>
                         <span class="delta-badge"><i class="fa-solid fa-circle-down"></i> -47%</span>
                     </div>
                     <div class="glass-panel">
-                        <p style="font-size: 12px; color: var(--text-dim); text-transform: uppercase;">Unidades Impactadas</p>
+                        <p style="font-size: 11px; color: #64748b; text-transform: uppercase;">Unidades Impactadas</p>
                         <div class="compare-box">
-                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: var(--text-dim);">57k</span></div>
+                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: #64748b; font-size: 20px;">57k</span></div>
                             <div class="compare-line"></div>
-                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="22">0</span></div>
+                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="22" style="font-size: 20px;">0</span></div>
                         </div>
                         <span class="delta-badge"><i class="fa-solid fa-circle-down"></i> -61%</span>
                     </div>
                     <div class="glass-panel">
-                        <p style="font-size: 12px; color: var(--text-dim); text-transform: uppercase;">Impacto Financeiro</p>
+                        <p style="font-size: 11px; color: #64748b; text-transform: uppercase;">Impacto Financeiro</p>
                         <div class="compare-box">
-                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: var(--text-dim);">2M</span></div>
+                            <div class="compare-year"><span class="year-lbl">25</span><span class="year-val" style="color: #64748b; font-size: 20px;">2M</span></div>
                             <div class="compare-line"></div>
-                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="1">0</span></div>
+                            <div class="compare-year"><span class="year-lbl" style="color: var(--accent);">26</span><span class="year-val highlight" data-target="1" style="font-size: 20px;">0</span></div>
                         </div>
                         <span class="delta-badge"><i class="fa-solid fa-circle-down"></i> -50%</span>
                     </div>
                 </div>
-                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;" class="reveal-item delay-3">
-                    <span style="font-size: 13px; color: var(--accent);"><i class="fa-solid fa-circle-check"></i> Menos erros e retrabalho</span>
-                    <span style="font-size: 13px; color: var(--accent);"><i class="fa-solid fa-circle-check"></i> Mais confiança e qualidade</span>
-                    <span style="font-size: 13px; color: var(--accent);"><i class="fa-solid fa-circle-check"></i> Mais credibilidade</span>
-                </div>
             </div>
 
-            <!-- SLIDE 9: RECONHECIMENTO -->
-            <div class="slide" id="slide9">
+            <div class="slide" id="slide4">
                 <span class="tag-hud reveal-item">Valorização</span>
-                <h2 class="slide-header reveal-item delay-1">Agradecimento pelo Empenho</h2>
-                <div class="glass-panel reveal-item delay-2" style="border-top: 4px solid var(--accent); text-align: center;">
-                    <i class="fa-solid fa-trophy" style="font-size: 40px; color: var(--accent); margin-bottom: 15px; display: inline-block;"></i>
-                    <p class="text-p" style="font-size: 20px; color: #fff; margin-bottom: 10px;">
-                        Estes resultados pertencem a todos os colaboradores.
+                <h2 class="slide-header reveal-item delay-1">Agradecimento pela Grande Melhoria</h2>
+                <div class="glass-panel reveal-item delay-2" style="border-top: 4px solid var(--accent); text-align: center; max-width: 850px; margin: 0 auto;">
+                    <i class="fa-solid fa-trophy" style="font-size: 38px; color: var(--accent); margin-bottom: 12px; display: inline-block;"></i>
+                    <p class="text-p" style="font-size: 18px; color: #fff; margin-bottom: 10px; font-weight: 600;">
+                        Estes resultados extraordinários pertencem a todos vocês!
                     </p>
-                    <p class="text-p" style="font-size: 15px;">
-                        Estes números refletem o compromisso daqueles que escolheram fazer o seu melhor diariamente. Muito obrigado pelo comprometimento individual. Ainda temos muito a evoluir, mas orgulhamo-nos do caminho que já percorremos.
-                    </p>
-                </div>
-            </div>
-
-            <!-- SLIDE 10: COMPORTAMENTO > TÉCNICA -->
-            <div class="slide" id="slide10">
-                <span class="tag-hud reveal-item">Princípio</span>
-                <h2 class="slide-header reveal-item delay-1">Atitude supera a Técnica</h2>
-                <div class="columns-2">
-                    <div class="reveal-item delay-2">
-                        <p class="text-p" style="font-size: 20px; color: #fff; margin-bottom: 15px; line-height: 1.5;">
-                            A técnica pode ser ensinada. O comportamento é sempre uma escolha.
-                        </p>
-                        <p class="text-p" style="font-size: 15px;">
-                            Uma empresa consegue facilmente dar formação sobre processos e sistemas. Mas ninguém consegue ensinar alguém a ter compromisso. Isso depende exclusivamente de uma decisão individual.
-                        </p>
-                    </div>
-                    <div class="glass-panel reveal-item delay-3" style="text-align: center; border-left: 4px solid var(--accent);">
-                        <i class="fa-solid fa-brain" style="font-size: 60px; color: var(--accent); opacity: 0.2; margin-bottom: 10px; display: block;"></i>
-                        <p class="text-p" style="font-size: 16px;">O compromisso nasce de dentro.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 11: O PROFISSIONAL QUE CRESCE -->
-            <div class="slide" id="slide11">
-                <span class="tag-hud reveal-item">Progressão</span>
-                <h2 class="slide-header reveal-item delay-1">O Caminho do Desenvolvimento</h2>
-                <div class="columns-3 reveal-item delay-2">
-                    <div class="glass-panel">
-                        <i class="fa-solid fa-lock" style="font-size: 24px; color: var(--accent); margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin-bottom: 8px; font-size: 16px;">Confiabilidade</h4>
-                        <p style="font-size: 13px; line-height: 1.6;">Transmitir segurança através da responsabilidade e da postura diária de excelência.</p>
-                    </div>
-                    <div class="glass-panel">
-                        <i class="fa-solid fa-arrows-up-to-line" style="font-size: 24px; color: var(--accent); margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin-bottom: 8px; font-size: 16px;">Postura</h4>
-                        <p style="font-size: 13px; line-height: 1.6;">Aproximação aos desafios com mentalidade proativa, responsabilidade e foco no progresso.</p>
-                    </div>
-                    <div class="glass-panel">
-                        <i class="fa-solid fa-gem" style="font-size: 24px; color: var(--accent); margin-bottom: 10px; display: block;"></i>
-                        <h4 style="margin-bottom: 8px; font-size: 16px;">Segurança</h4>
-                        <p style="font-size: 13px; line-height: 1.6;">As oportunidades aparecem naturalmente para quem transmite segurança operacional.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 12: COMPROMISSO -->
-            <div class="slide" id="slide12">
-                <span class="tag-hud reveal-item">Consistência</span>
-                <h2 class="slide-header reveal-item delay-1">Disciplina vs Motivação</h2>
-                <div class="glass-panel reveal-item delay-2" style="border-right: 5px solid var(--accent);">
-                    <p class="text-p" style="font-size: 20px; color: #fff; margin-bottom: 12px;">
-                        Nem todos os dias nos sentimos motivados. E tudo bem.
-                    </p>
-                    <p class="text-p" style="font-size: 15px;">
-                        A motivação é variável. O compromisso permanece estável. Os profissionais que mais crescem são aqueles que continuam a fazer o que é correto, mesmo quando não estão motivados. A disciplina sempre vence a motivação.
+                    <p class="text-p" style="font-size: 14px; line-height: 1.6;">
+                        A impressionante subida nos nossos indicadores reflete o compromisso coletivo e o esforço diário de cada membro desta equipa. Muito obrigado pelo vosso profissionalismo e dedicação inabalável.
                     </p>
                 </div>
             </div>
 
-            <!-- SLIDE 13: DIREITOS E RESPONSABILIDADES -->
-            <div class="slide" id="slide13">
-                <span class="tag-hud reveal-item">Princípio Ético</span>
-                <h2 class="slide-header reveal-item delay-1">O Equilíbrio Essencial</h2>
-                <div class="columns-2">
-                    <div class="reveal-item delay-2">
-                        <p class="text-p" style="margin-bottom: 15px; font-size: 16px;">
-                            Toda a relação profissional sólida e duradoura é construída com base no equilíbrio.
-                        </p>
-                        <p class="text-p" style="font-size: 15px; line-height: 1.7;">
-                            Todos possuímos direitos, mas todos também temos responsabilidades diárias. Quando este equilíbrio saudável existe, toda a equipa cresce unida e sem atrito.
-                        </p>
-                    </div>
-                    <div class="reveal-item delay-3" style="display:flex; justify-content:center;">
-                        <svg class="scale-svg" viewBox="0 0 100 100">
-                            <!-- Trave superior da balança -->
-                            <path d="M20,50 L80,50" stroke="#00f2ff" />
-                            <circle cx="50" cy="50" r="3" fill="#00f2ff" />
-                            <!-- Base de apoio -->
-                            <path d="M50,50 L50,85 M30,85 L70,85" stroke="#00f2ff" />
-                            <!-- Prato Esquerdo -->
-                            <path d="M20,50 L20,70 Q20,75 30,75 L30,70" stroke="#00f2ff" />
-                            <!-- Prato Direito -->
-                            <path d="M80,50 L80,70 Q80,75 70,75 L70,70" stroke="#00f2ff" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 14: ATESTADOS -->
-            <div class="slide" id="slide14">
-                <span class="tag-hud reveal-item">Processos</span>
-                <h2 class="slide-header reveal-item delay-1">Atestados Médicos e Responsabilidade</h2>
-                <div class="columns-2">
-                    <div class="glass-panel reveal-item delay-2">
-                        <p class="text-p" style="font-size: 18px; color: #fff; margin-bottom: 12px;">
-                            O atestado é um direito inquestionável.
-                        </p>
-                        <p class="text-p" style="font-size: 15px;">
-                            E deve ser plenamente respeitado. No entanto, entregar o documento no prazo correto faz parte do compromisso profissional e ético com a sua equipa de trabalho.
-                        </p>
-                    </div>
-                    <div class="glass-panel reveal-item delay-3" style="border-left: 4px solid #f43f5e;">
-                        <p style="font-size: 13px; line-height: 1.8; color: var(--text-body);">
-                            <strong>A entrega tardia do documento:</strong><br>
-                            • Prejudica o fecho administrativo da folha de pagamento;<br>
-                            • Desorganiza as escalas e o planeamento da equipa;<br>
-                            • Aumenta o retrabalho e o esforço de quem fica.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 15: O IMPACTO DAS NOSSAS ESCOLHAS -->
-            <div class="slide" id="slide15">
-                <span class="tag-hud reveal-item">Causa e Efeito</span>
-                <h2 class="slide-header reveal-item delay-1">Efeito Cascata das Decisões</h2>
-                <p class="text-p reveal-item delay-2" style="font-size: 15px;">
-                    Nenhuma atitude afeta apenas quem a tomou. Tudo está conectado numa grande engrenagem de compromisso logístico.
-                </p>
-                <div class="domino-chain reveal-item delay-3">
-                    <div class="domino-card">
-                        <i class="fa-solid fa-clock"></i>
-                        <h5 style="font-size: 11px;">Atraso</h5>
-                        <p style="font-size: 9px; color: var(--text-dim); margin-top: 5px;">Gera espera imediata</p>
-                    </div>
-                    <div class="domino-card">
-                        <i class="fa-solid fa-users"></i>
-                        <h5 style="font-size: 11px;">Ausência</h5>
-                        <p style="font-size: 9px; color: var(--text-dim); margin-top: 5px;">Sobrecarrega colegas</p>
-                    </div>
-                    <div class="domino-card">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                        <h5 style="font-size: 11px;">Falha</h5>
-                        <p style="font-size: 9px; color: var(--text-dim); margin-top: 5px;">Cria retrabalho extra</p>
-                    </div>
-                    <div class="domino-card">
-                        <i class="fa-solid fa-store"></i>
-                        <h5 style="font-size: 11px;">Loja</h5>
-                        <p style="font-size: 9px; color: var(--text-dim); margin-top: 5px;">Tem stock em falta</p>
-                    </div>
-                    <div class="domino-card">
-                        <i class="fa-solid fa-face-frown"></i>
-                        <h5 style="font-size: 11px;">Utente</h5>
-                        <p style="font-size: 9px; color: var(--text-dim); margin-top: 5px;">Tem uma má experiência</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 16: GESTÃO DE CONSEQUÊNCIAS -->
-            <div class="slide" id="slide16">
-                <span class="tag-hud reveal-item">Maturidade</span>
-                <h2 class="slide-header reveal-item delay-1">Decisões e Consequências</h2>
-                <div class="columns-2 reveal-item delay-2">
-                    <div class="glass-panel" style="border-top: 4px solid #10b981;">
-                        <h4 style="color: #10b981; margin-bottom: 10px; font-size: 18px;">Boas Decisões</h4>
-                        <p style="font-size: 14px; line-height: 1.7;">Reconhecimento gradual, consolidação da confiança mútua, novos horizontes de crescimento e oportunidades reais de evolução.</p>
-                    </div>
-                    <div class="glass-panel" style="border-top: 4px solid #f43f5e;">
-                        <h4 style="color: #f43f5e; margin-bottom: 10px; font-size: 18px;">Escolhas Negligentes</h4>
-                        <p style="font-size: 14px; line-height: 1.7;">Necessidade de retrabalho constante, perda de confiança progressiva e barreiras naturais no desenvolvimento.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 17: O PDI -->
-            <div class="slide" id="slide17">
-                <span class="tag-hud reveal-item">Ferramenta</span>
-                <h2 class="slide-header reveal-item delay-1">Plano de Desenvolvimento Individual (PDI)</h2>
-                <div class="glass-panel reveal-item delay-2" style="border-left: 6px solid var(--accent);">
-                    <p class="text-p" style="font-size: 20px; color: #fff; margin-bottom: 12px;">
-                        O PDI existe para identificar potencial, nunca defeitos.
-                    </p>
-                    <p class="text-p" style="font-size: 15px;">
-                        Cada colaborador tem pontos fortes únicos e excelentes aspetos a melhorar. O nosso compromisso é caminhar ao seu lado para o apoiar de forma contínua no crescimento de carreira.
-                    </p>
-                </div>
-            </div>
-
-            <!-- SLIDE 18: O QUE VAMOS AVALIAR -->
-            <div class="slide" id="slide18">
-                <span class="tag-hud reveal-item">Critérios</span>
-                <h2 class="slide-header reveal-item delay-1">Pilares Fundamentais do PDI</h2>
-                <div class="columns-2 reveal-item delay-2">
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <p style="font-size: 15px;"><i class="fa-solid fa-square-check highlight" style="margin-right: 12px;"></i> Compromisso, Responsabilidade & Disciplina</p>
-                        <p style="font-size: 15px;"><i class="fa-solid fa-square-check highlight" style="margin-right: 12px;"></i> Relacionamento & Comunicação Eficaz</p>
-                        <p style="font-size: 15px;"><i class="fa-solid fa-square-check highlight" style="margin-right: 12px;"></i> Proatividade & Organização</p>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <p style="font-size: 15px;"><i class="fa-solid fa-square-check highlight" style="margin-right: 12px;"></i> Comportamento & Conhecimento Técnico</p>
-                        <p style="font-size: 15px;"><i class="fa-solid fa-square-check highlight" style="margin-right: 12px;"></i> Capacidade de Aprender Ativamente</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 19: REFLEXÃO FINAL -->
-            <div class="slide" id="slide19">
-                <span class="tag-hud reveal-item">Introspeção</span>
-                <h2 class="slide-header reveal-item delay-1">As Perguntas Decisivas</h2>
-                <div class="glass-panel reveal-item delay-2">
-                    <p class="text-p" style="font-size: 22px; color: #fff; margin-bottom: 15px;">
-                        Se uma vaga melhor surgisse amanhã...
-                    </p>
-                    <p class="text-p" style="font-size: 16px; line-height: 1.8;">
-                        • Estaria verdadeiramente preparado para novos desafios?<br>
-                        • Estou a ser o profissional de alta performance que gostaria de ter como par?<br>
-                        • Que comportamento posso melhorar a partir de hoje?
-                    </p>
-                </div>
-            </div>
-
-            <!-- SLIDE 20: ENCERRAMENTO (O MOTOR DE CRESCIMENTO PROCEDURAL) -->
-            <div class="slide" id="slide20">
-                <div class="columns-2">
+            <div class="slide" id="slide5">
+                <span class="tag-hud reveal-item">Construção de Futuro</span>
+                <h2 class="slide-header reveal-item delay-1">Construir Juntos um Futuro Melhor</h2>
+                <div class="columns-2" style="align-items: center;">
                     <div class="reveal-item delay-1">
-                        <span class="tag-hud">O Futuro das Decisões</span>
-                        <h2 style="font-size: 30px; line-height: 1.3; margin-bottom: 15px; font-weight: 800;">
+                        <p class="text-p" style="font-size: 16px; margin-bottom: 15px; line-height: 1.6;">
+                            O sucesso que celebramos hoje é o alicerce para os nossos próximos passos. Cada escolha consciente molda diretamente o nosso futuro profissional e a nossa união como equipa.
+                        </p>
+                        <h1 style="font-size: 26px; margin-bottom: 0; line-height: 1.1;">VAMOS CONSTRUIR<br><span class="highlight">JUNTOS O AMANHÃ.</span></h1>
+                    </div>
+                    <div class="glass-panel reveal-item delay-2" style="border-left: 4px solid var(--accent);">
+                        <h4 style="color: #fff; font-size: 15px; margin-bottom: 8px;"><i class="fa-solid fa-compass" style="color: var(--accent); margin-right: 6px;"></i> Nosso Compromisso</h4>
+                        <p class="text-p" style="font-size: 13px; line-height: 1.6;">
+                            Manter a consistência operacional, apoiar cada colega e buscar patamares ainda mais elevados em conjunto. A excelência faz parte da nossa identidade.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide6">
+                <div class="columns-2" style="grid-template-columns: 0.95fr 1.05fr; gap: 20px; align-items: center;">
+                    <div class="reveal-item delay-1">
+                        <span class="tag-hud">O Fruto das Nossas Conquistas</span>
+                        <h2 style="font-size: 24px; line-height: 1.3; margin-bottom: 10px; font-weight: 800; color: #fff;">
                             As atitudes corretas geram frutos reais.
                         </h2>
-                        <p class="text-p" style="font-size: 15px; margin-bottom: 20px;">
-                            "Os resultados que colhemos hoje são o fruto das decisões de ontem. O rumo que tomará amanhã depende de cada escolha consciente que faz a partir de agora."
+                        <p class="text-p" style="font-size: 13px; margin-bottom: 10px; line-height: 1.5;">
+                            Cada decisão diária alimenta a nossa "Árvore de Talentos". O nosso crescimento coletivo é visível em cada meta batida.
                         </p>
-                        <h1 style="font-size: 40px; margin: 0; line-height: 1;">VAMOS CONSTRUIR JUNTOS.</h1>
+                        <h1 style="font-size: 28px; margin-bottom: 8px; line-height: 1.1;">ÁRVORE DE<br><span class="highlight">TALENTOS</span></h1>
+
+                        <div class="chocolate-cue reveal-item delay-3">
+                            <i class="fa-solid fa-gift" style="color: #ffd700; font-size: 20px;"></i>
+                            <p style="font-size: 12px; font-weight: 600; color: #fff; margin: 0; line-height: 1.4;">
+                                O talento desta equipa dá grandes frutos.<br>
+                                <span style="color: #ffd700;">E hoje, este sucesso tem sabor a chocolate! 🍫 (Vamos à entrega!)</span>
+                            </p>
+                        </div>
                     </div>
                     <div class="reveal-item delay-2" style="position: relative;">
-                        <!-- Canvas com a Árvore Procedural de Física Avançada -->
                         <div class="canvas-tree-container">
                             <canvas id="treeCanvas"></canvas>
                             <div class="fruit-tooltip" id="treeTooltip">Passe com o rato nos frutos</div>
@@ -1003,9 +586,8 @@
         </div>
     </div>
 
-    <!-- Canvas de Efeitos de Partículas Ativos -->
     <script>
-        // Configuração de Escala Automática (Preserva proporção perfeita de 16:9)
+        // Escala perfeita 16:9
         const viewHost = document.getElementById('viewHost');
         function scaleToScreen() {
             const scaleX = window.innerWidth / 1340;
@@ -1016,14 +598,14 @@
         window.addEventListener('resize', scaleToScreen);
         scaleToScreen();
 
-        // Lens Flare interativo ao ponteiro do rato
+        // Lens flare interativo
         const flare = document.getElementById('lensFlare');
         window.addEventListener('mousemove', (e) => {
             const yPct = (e.clientY / window.innerHeight) * 100;
             flare.style.top = `${yPct}%`;
         });
 
-        // Motor Gráfico de Partículas de Fundo
+        // Partículas de Fundo
         const pCanvas = document.getElementById('particle-canvas');
         const pCtx = pCanvas.getContext('2d');
         let dotsArr = [];
@@ -1032,18 +614,17 @@
             pCanvas.width = window.innerWidth;
             pCanvas.height = window.innerHeight;
             dotsArr = [];
-            for (let i = 0; i < 60; i++) {
+            for (let i = 0; i < 50; i++) {
                 dotsArr.push({
                     x: Math.random() * pCanvas.width,
                     y: Math.random() * pCanvas.height,
                     size: Math.random() * 1.5 + 0.5,
-                    vx: Math.random() * 0.4 - 0.2,
-                    vy: Math.random() * 0.4 - 0.2,
-                    alpha: Math.random() * 0.5
+                    vx: Math.random() * 0.3 - 0.15,
+                    vy: Math.random() * 0.3 - 0.15,
+                    alpha: Math.random() * 0.4
                 });
             }
         }
-
         function drawParticles() {
             pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
             dotsArr.forEach(d => {
@@ -1063,7 +644,7 @@
         initParticles();
         drawParticles();
 
-        // MOTOR DE NAVEGAÇÃO DOS SLIDES (SCROLL & TECLAS)
+        // Navegação de Slides Segura e Robusta
         const slides = document.querySelectorAll('.slide');
         const dotsBox = document.getElementById('hudDots');
         const counterLbl = document.getElementById('hudCounter');
@@ -1071,7 +652,6 @@
         let currentIdx = 0;
         let isLocked = false;
 
-        // Gerar marcadores HUD dinamicamente
         slides.forEach((_, idx) => {
             const pt = document.createElement('div');
             pt.className = `indicator-dot ${idx === 0 ? 'active' : ''}`;
@@ -1083,42 +663,36 @@
             if (nextIdx < 0 || nextIdx >= slides.length || isLocked) return;
             isLocked = true;
 
-            slides[currentIdx].classList.remove('active');
-            hudDots[currentIdx].classList.remove('active');
+            try {
+                slides[currentIdx].classList.remove('active');
+                hudDots[currentIdx].classList.remove('active');
 
-            currentIdx = nextIdx;
+                currentIdx = nextIdx;
 
-            slides[currentIdx].classList.add('active');
-            hudDots[currentIdx].classList.add('active');
+                slides[currentIdx].classList.add('active');
+                hudDots[currentIdx].classList.add('active');
 
-            // Atualização de Metadados HUD
-            progressLine.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
-            counterLbl.innerText = `${(currentIdx + 1).toString().padStart(2, '0')} / ${slides.length.toString().padStart(2, '0')}`;
+                progressLine.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+                counterLbl.innerText = `${(currentIdx + 1).toString().padStart(2, '0')} / ${slides.length.toString().padStart(2, '0')}`;
 
-            triggerCustomAnimations(slides[currentIdx]);
+                triggerCustomAnimations(slides[currentIdx]);
+            } catch (err) {
+                console.error("Erro na transição:", err);
+            }
 
-            setTimeout(() => { isLocked = false; }, 900);
+            setTimeout(() => { isLocked = false; }, 600);
         }
 
-        // Eventos Físicos de Navegação
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
-                changeSlide(currentIdx + 1);
-            }
-            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-                changeSlide(currentIdx - 1);
-            }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') changeSlide(currentIdx + 1);
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') changeSlide(currentIdx - 1);
         });
 
         window.addEventListener('wheel', (e) => {
-            if (e.deltaY > 0) {
-                changeSlide(currentIdx + 1);
-            } else {
-                changeSlide(currentIdx - 1);
-            }
+            if (e.deltaY > 0) changeSlide(currentIdx + 1);
+            else changeSlide(currentIdx - 1);
         }, { passive: true });
 
-        // Touch móvel
         let startTouchY = 0;
         window.addEventListener('touchstart', e => startTouchY = e.touches[0].clientY);
         window.addEventListener('touchend', e => {
@@ -1127,27 +701,25 @@
             if (diff < -50) changeSlide(currentIdx - 1);
         });
 
-        // ==========================================================================
-        // SISTEMA PROCEDURAL DE ÁRVORE CANVAS COM INTERATIVIDADE REAL (SLIDE 20)
-        // ==========================================================================
+        // Árvore de Talentos Procedural Interativa (Slide 6)
         const tCanvas = document.getElementById('treeCanvas');
         const tCtx = tCanvas.getContext('2d');
         const tooltip = document.getElementById('treeTooltip');
         let treeGrowthProgress = 0;
         let leaves = [];
-        let fruits = [];
         let windAngle = 0;
         let windSpeed = 0.015;
+        let treeAnimationId = null;
 
-        // Dados explicativos para interatividade ao passar com o rato
         const fruitMeanings = [
-            { x: 0, y: 0, label: "Foco", text: "Compromisso em cada conferência." },
-            { x: 0, y: 0, label: "União", text: "Divisão equilibrada do esforço do time." },
-            { x: 0, y: 0, label: "Inovação", text: "Novas competências mapeadas no PDI." },
-            { x: 0, y: 0, label: "Sucesso", text: "Atingir os 99.7% de OTIF global." }
+            { x: 0, y: 0, label: "Foco", text: "Compromisso constante em cada processo." },
+            { x: 0, y: 0, label: "União", text: "Esforço integrado e partilhado da equipa." },
+            { x: 0, y: 0, label: "Evolução", text: "Novas competências e metas superadas." },
+            { x: 0, y: 0, label: "Sucesso", text: "Nível de serviço nos 99.7% e chocolates merecidos! 🍫" }
         ];
 
         function resizeTreeCanvas() {
+            if (!tCanvas.parentElement) return;
             tCanvas.width = tCanvas.parentElement.clientWidth;
             tCanvas.height = tCanvas.parentElement.clientHeight;
         }
@@ -1159,14 +731,13 @@
             tCtx.save();
             tCtx.lineWidth = branchWidth;
             tCtx.strokeStyle = `rgba(0, 242, 255, ${1 - (depth * 0.08)})`;
-            tCtx.shadowBlur = 15 - depth * 1.5;
+            tCtx.shadowBlur = 12 - depth * 1.5;
             tCtx.shadowColor = "rgba(0, 242, 255, 0.4)";
-            
+
             tCtx.translate(startX, startY);
-            // Variação orgânica com o vento reativo
             const currentAngle = angle + Math.sin(windAngle + depth) * 0.015;
             tCtx.rotate(currentAngle);
-            
+
             tCtx.moveTo(0, 0);
             const growthLen = len * Math.min(1, Math.max(0, (treeGrowthProgress - (depth * 0.12)) / 0.4));
             tCtx.lineTo(0, -growthLen);
@@ -1176,17 +747,14 @@
             const nextY = -growthLen;
 
             if (depth < 6 && growthLen > 1) {
-                // Ramo Esquerdo
-                drawBranch(nextX, nextY, len * 0.76, -0.32, branchWidth * 0.72, depth + 1);
-                // Ramo Direito
-                drawBranch(nextX, nextY, len * 0.76, 0.32, branchWidth * 0.72, depth + 1);
+                drawBranch(nextX, nextY, len * 0.76, -0.34, branchWidth * 0.72, depth + 1);
+                drawBranch(nextX, nextY, len * 0.76, 0.34, branchWidth * 0.72, depth + 1);
             } else if (depth >= 6 && treeGrowthProgress > 0.85) {
-                // Registar posições de flores e frutos na extremidade mais alta
                 const matrix = tCtx.getTransform();
                 const worldX = matrix.a * nextX + matrix.c * nextY + matrix.e;
                 const worldY = matrix.b * nextX + matrix.d * nextY + matrix.f;
-                
-                if (depth === 6 && leaves.length < 150) {
+
+                if (depth === 6 && leaves.length < 140) {
                     leaves.push({ x: worldX, y: worldY, r: Math.random() * 3 + 1, alpha: Math.random() * 0.5 + 0.3 });
                 }
             }
@@ -1194,78 +762,63 @@
         }
 
         function runTreeEngine() {
-            if (currentIdx !== 19) {
-                requestAnimationFrame(runTreeEngine);
+            if (currentIdx !== slides.length - 1) {
+                cancelAnimationFrame(treeAnimationId);
                 return;
             }
 
             tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
-            
-            // Desenhar a base de terra holográfica
+
             tCtx.strokeStyle = "rgba(0,242,255,0.06)";
             tCtx.lineWidth = 1;
             for(let i = 0; i < 4; i++) {
                 tCtx.beginPath();
-                tCtx.ellipse(tCanvas.width / 2, tCanvas.height - 20, 90 - i * 15, 10 - i * 2, 0, 0, Math.PI * 2);
+                tCtx.ellipse(tCanvas.width / 2, tCanvas.height - 15, 80 - i * 15, 10 - i * 2, 0, 0, Math.PI * 2);
                 tCtx.stroke();
             }
 
-            // Incrementar progressão orgânica de crescimento
-            if (treeGrowthProgress < 1) {
-                treeGrowthProgress += 0.005;
-            }
-
+            if (treeGrowthProgress < 1) treeGrowthProgress += 0.005;
             windAngle += windSpeed;
 
-            // Chamar recursividade para desenhar a estrutura principal
-            drawBranch(tCanvas.width / 2, tCanvas.height - 20, 68, 0, 7.5, 0);
+            drawBranch(tCanvas.width / 2, tCanvas.height - 15, 72, 0, 8, 0);
 
-            // Desenhar as folhas de néon brilhantes
             leaves.forEach(leaf => {
                 tCtx.beginPath();
                 tCtx.arc(leaf.x, leaf.y + Math.sin(windAngle + leaf.x) * 2, leaf.r, 0, Math.PI * 2);
                 tCtx.fillStyle = `rgba(0, 242, 255, ${leaf.alpha})`;
-                tCtx.shadowBlur = 10;
+                tCtx.shadowBlur = 8;
                 tCtx.shadowColor = "var(--accent)";
                 tCtx.fill();
             });
 
-            // Gerar e posicionar frutos estrategicamente nas pontas principais
             if (treeGrowthProgress > 0.95) {
-                // Mapear posições fixadas no topo com o tempo
                 const posOffset = [
-                    { dx: -80, dy: -180 },
-                    { dx: -30, dy: -240 },
-                    { dx: 30, dy: -240 },
-                    { dx: 80, dy: -180 }
+                    { dx: -75, dy: -170 },
+                    { dx: -25, dy: -230 },
+                    { dx: 25, dy: -230 },
+                    { dx: 75, dy: -170 }
                 ];
 
                 fruitMeanings.forEach((m, idx) => {
                     const fx = tCanvas.width / 2 + posOffset[idx].dx;
-                    const fy = tCanvas.height - 20 + posOffset[idx].dy + Math.sin(windAngle + idx) * 3;
-                    
-                    m.x = fx;
-                    m.y = fy;
+                    const fy = tCanvas.height - 15 + posOffset[idx].dy + Math.sin(windAngle + idx) * 3;
+                    m.x = fx; m.y = fy;
 
-                    // Pulsar de luz do fruto
                     const pulse = 6 + Math.sin(windAngle * 3 + idx) * 1.5;
-
                     tCtx.beginPath();
                     tCtx.arc(fx, fy, pulse, 0, Math.PI * 2);
                     tCtx.fillStyle = "#ffffff";
-                    tCtx.shadowBlur = 25;
+                    tCtx.shadowBlur = 20;
                     tCtx.shadowColor = "var(--accent)";
                     tCtx.fill();
 
-                    // Anel exterior de energia
                     tCtx.strokeStyle = "var(--accent)";
                     tCtx.lineWidth = 1.5;
                     tCtx.beginPath();
                     tCtx.arc(fx, fy, pulse + 5, 0, Math.PI * 2);
                     tCtx.stroke();
 
-                    // Etiqueta de texto de apoio ao fruto
-                    tCtx.fillStyle = "rgba(255,255,255,0.8)";
+                    tCtx.fillStyle = "rgba(255,255,255,0.9)";
                     tCtx.font = "bold 10px Outfit";
                     tCtx.textAlign = "center";
                     tCtx.shadowBlur = 0;
@@ -1273,26 +826,23 @@
                 });
             }
 
-            requestAnimationFrame(runTreeEngine);
+            treeAnimationId = requestAnimationFrame(runTreeEngine);
         }
 
-        // Interação ao passar com o rato sobre os frutos da árvore
         tCanvas.addEventListener('mousemove', (e) => {
             const rect = tCanvas.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const mouseY = e.clientY - rect.top;
-            
             let hovered = false;
 
             fruitMeanings.forEach(m => {
                 const dist = Math.hypot(m.x - mouseX, m.y - mouseY);
-                if (dist < 15 && treeGrowthProgress > 0.9) {
+                if (dist < 18 && treeGrowthProgress > 0.9) {
                     tooltip.innerHTML = `<strong>${m.label}</strong>: ${m.text}`;
                     tooltip.style.opacity = 1;
-                    tooltip.style.left = `${m.x - 80}px`;
-                    tooltip.style.top = `${m.y - 70}px`;
+                    tooltip.style.left = `${m.x - 70}px`;
+                    tooltip.style.top = `${m.y - 60}px`;
                     hovered = true;
-                    // Forçar um vento local reativo ao foco do utilizador
                     windSpeed = 0.04;
                 }
             });
@@ -1303,38 +853,31 @@
             }
         });
 
-        // GESTOR DE MICRO-ANIMAÇÕES POR ENTRADA DE SLIDE
         function triggerCustomAnimations(activeSlide) {
-            if (activeSlide.id === "slide20") {
-                // Reiniciar e acionar o crescimento dinâmico da árvore de frutos
+            if (activeSlide.id === "slide6") {
                 treeGrowthProgress = 0;
                 leaves = [];
+                cancelAnimationFrame(treeAnimationId);
                 runTreeEngine();
             }
 
-            // Animação de Gauges Circulares SVG
             const gauges = activeSlide.querySelectorAll('.gauge-fill-circle');
             gauges.forEach(g => {
                 const limit = parseFloat(g.getAttribute('data-pct'));
-                const radius = g.r.baseVal.value;
-                const circumference = 2 * Math.PI * radius;
-                const offset = circumference - (limit / 100) * circumference;
-
-                g.style.strokeDashoffset = circumference;
+                const circ = 301.59; // Circunferência exata para r=48
+                const offset = circ - (limit / 100) * circ;
+                g.style.strokeDashoffset = circ;
                 setTimeout(() => { g.style.strokeDashoffset = offset; }, 150);
             });
 
-            // Contagem Numérica Animada (Count-Up)
             const countVals = activeSlide.querySelectorAll('[data-target]');
             countVals.forEach(c => {
                 const target = parseInt(c.getAttribute('data-target'));
                 let count = 0;
                 c.innerText = "0";
-
-                const isMil = c.parentElement.parentElement.querySelector('.year-val')?.innerText.includes('k') || target === 22;
-
+                const isMil = target === 22;
                 const step = setInterval(() => {
-                    count += Math.ceil(target / 25);
+                    count += Math.ceil(target / 20);
                     if (count >= target) {
                         c.innerText = target + (isMil ? 'k' : '');
                         clearInterval(step);
@@ -1345,9 +888,7 @@
             });
         }
 
-        // Ativação do primeiro slide
         setTimeout(() => { triggerCustomAnimations(slides[0]); }, 200);
-
     </script>
 </body>
 </html>
